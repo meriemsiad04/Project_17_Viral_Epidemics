@@ -10,20 +10,56 @@ A Streamlit app that tries to **anticipate epidemic waves** by combining **hospi
 | **Decision tree** | Predicts the hospital risk level in 14 days → barrier measures | OWID + Kaggle *COVID-19 World Vaccination Progress* |
 | **Agent** | Chains the 3 models: observe → listen → forecast → assess → decide | all of the above |
 
-## Quick start
+## How to run
 
+Requirements: Python 3.10+ (no GPU needed). Trained models and processed data are already in `artifacts/` (~12 MB),
+so the app runs without the raw data.
+
+**1. Get the code**
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
+git clone https://github.com/meriemsiad04/Project_17_Viral_Epidemics.git
+cd Project_17_Viral_Epidemics
 ```
 
-Trained models and processed data are already in `artifacts/` (~12 MB), so the app runs without the raw data.
-
-## Rebuild everything from raw data
-
+**2. Create a virtual environment (recommended)**
 ```bash
-python scripts/download_data.py      # needs a Kaggle API token in ~/.kaggle/kaggle.json
-python scripts/build_all.py          # ~20 min on 4 CPU cores
+python -m venv .venv
+```
+- Windows: `.venv\Scripts\activate`
+- macOS / Linux: `source .venv/bin/activate`
+
+**3. Install the dependencies** (PyTorch is large, so this takes a few minutes)
+```bash
+pip install -r requirements.txt
+```
+
+**4. Launch the app**
+```bash
+streamlit run app.py
+```
+The app opens at http://localhost:8501.
+
+**Demo tip:** open the **🤖 Agent** page, choose *Italy* and *2020-10-15*, then click **Lancer l'agent**.
+
+| Page | Content |
+|---|---|
+| Accueil | Overview, architecture, data sources |
+| Signaux web (Transformer) | Analyse any tweet, daily symptom signal, model evaluation |
+| Alerte précoce | Web signal vs official cases, anomaly alerts, lead/lag analysis |
+| Hospitalisations (LSTM) | 14-day hospital forecast for any country/date, comparison with baselines |
+| Mesures barrières (Arbre) | Risk simulator, recommended measures, decision path, tree rules |
+| Agent | Chains the three models and explains each step |
+
+## Rebuild everything from raw data (optional)
+
+The raw data (~260 MB) is not in the repository: the tweets file is larger than GitHub's 100 MB limit.
+
+1. Get a Kaggle API token: kaggle.com → Settings → **Create New Token**, then put `kaggle.json` in
+   `~/.kaggle/` (Windows: `C:\Users\<you>\.kaggle\`).
+2. Download the data and retrain (~20 min on 4 CPU cores):
+```bash
+python scripts/download_data.py
+python scripts/build_all.py
 python scripts/build_all.py --only lstm tree   # or just some stages
 ```
 
