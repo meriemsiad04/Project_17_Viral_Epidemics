@@ -1,0 +1,133 @@
+{
+  "n_train": 25113,
+  "n_val": 3139,
+  "n_test": 3140,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9013908785175491,
+      "val_macro_f1": 0.2181551357325624
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5874341678845812,
+      "val_macro_f1": 0.42705184284196945
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4255067327066889,
+      "val_macro_f1": 0.4985146297509804
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3384916507603945,
+      "val_macro_f1": 0.5928045715850859
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2807393791330182,
+      "val_macro_f1": 0.6150414461906968
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.23720367901670705,
+      "val_macro_f1": 0.6478899555842157
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.19611964425839665,
+      "val_macro_f1": 0.6561616263943634
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.15883926722919653,
+      "val_macro_f1": 0.6526898865649385
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.13500711358619344,
+      "val_macro_f1": 0.6505286031117806
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.11529425660771518,
+      "val_macro_f1": 0.6500892055920694
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.10524736715904422,
+      "val_macro_f1": 0.6581582355394592
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.08919489878726629,
+      "val_macro_f1": 0.6828376742310465
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.08306443201542572,
+      "val_macro_f1": 0.6814800451268818
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.07843353629423166,
+      "val_macro_f1": 0.6815804086541059
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.07778098189387656,
+      "val_macro_f1": 0.6807876174005989
+    }
+  ],
+  "per_class": {
+    "fever": {
+      "precision": 0.5760869565217391,
+      "recall": 0.8688524590163934,
+      "f1": 0.6928104575163399,
+      "context_only_recall": 0.4426229508196721,
+      "support": 61
+    },
+    "respiratory": {
+      "precision": 0.6137931034482759,
+      "recall": 0.8557692307692307,
+      "f1": 0.714859437751004,
+      "context_only_recall": 0.6153846153846154,
+      "support": 104
+    },
+    "pneumonia": {
+      "precision": 0.7855421686746988,
+      "recall": 0.9314285714285714,
+      "f1": 0.8522875816993465,
+      "context_only_recall": 0.7742857142857142,
+      "support": 350
+    },
+    "general": {
+      "precision": 0.18181818181818182,
+      "recall": 0.16666666666666666,
+      "f1": 0.17391304347826086,
+      "context_only_recall": 0.16666666666666666,
+      "support": 12
+    },
+    "symptom_talk": {
+      "precision": 0.5944444444444444,
+      "recall": 0.9469026548672567,
+      "f1": 0.7303754266211604,
+      "context_only_recall": 0.5781710914454278,
+      "support": 339
+    }
+  },
+  "macro_f1": 0.6328491894132222,
+  "context_only_any_recall": 0.7229987293519695,
+  "lexicon_context_only_any_recall": 0.0,
+  "false_positive_rate_on_negatives": 0.1321716957076073,
+  "config": {
+    "vocab_size": 16000,
+    "max_len": 64,
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "d_ff": 256,
+    "dropout": 0.1,
+    "n_classes": 5
+  }
+}

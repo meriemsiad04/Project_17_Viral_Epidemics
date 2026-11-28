@@ -1,0 +1,91 @@
+|--- hosp_pm <= 117.9
+|   |--- hosp_pm <= 38.0
+|   |   |--- hosp_pm <= 23.9
+|   |   |   |--- hosp_growth_7d <= 224.7
+|   |   |   |   |--- reproduction_rate <= 1.3
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- reproduction_rate >  1.3
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- hosp_growth_7d >  224.7
+|   |   |   |   |--- class: 0
+|   |   |--- hosp_pm >  23.9
+|   |   |   |--- reproduction_rate <= 1.2
+|   |   |   |   |--- hosp_growth_7d <= 4.9
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hosp_growth_7d >  4.9
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- reproduction_rate >  1.2
+|   |   |   |   |--- reproduction_rate <= 1.3
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- reproduction_rate >  1.3
+|   |   |   |   |   |--- class: 1
+|   |--- hosp_pm >  38.0
+|   |   |--- reproduction_rate <= 1.3
+|   |   |   |--- hosp_pm <= 54.6
+|   |   |   |   |--- cases_growth_7d <= -10.4
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- cases_growth_7d >  -10.4
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- hosp_pm >  54.6
+|   |   |   |   |--- hosp_growth_7d <= 1.1
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- hosp_growth_7d >  1.1
+|   |   |   |   |   |--- class: 1
+|   |   |--- reproduction_rate >  1.3
+|   |   |   |--- hosp_pm <= 60.7
+|   |   |   |   |--- reproduction_rate <= 1.6
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- reproduction_rate >  1.6
+|   |   |   |   |   |--- class: 2
+|   |   |   |--- hosp_pm >  60.7
+|   |   |   |   |--- hosp_growth_7d <= -1.3
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- hosp_growth_7d >  -1.3
+|   |   |   |   |   |--- class: 2
+|--- hosp_pm >  117.9
+|   |--- hosp_pm <= 301.2
+|   |   |--- reproduction_rate <= 1.3
+|   |   |   |--- hosp_pm <= 159.8
+|   |   |   |   |--- reproduction_rate <= 1.0
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- reproduction_rate >  1.0
+|   |   |   |   |   |--- class: 2
+|   |   |   |--- hosp_pm >  159.8
+|   |   |   |   |--- reproduction_rate <= 1.1
+|   |   |   |   |   |--- class: 2
+|   |   |   |   |--- reproduction_rate >  1.1
+|   |   |   |   |   |--- class: 2
+|   |   |--- reproduction_rate >  1.3
+|   |   |   |--- hosp_pm <= 167.0
+|   |   |   |   |--- hosp_growth_7d <= 49.7
+|   |   |   |   |   |--- class: 2
+|   |   |   |   |--- hosp_growth_7d >  49.7
+|   |   |   |   |   |--- class: 3
+|   |   |   |--- hosp_pm >  167.0
+|   |   |   |   |--- hosp_growth_7d <= 8.2
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- hosp_growth_7d >  8.2
+|   |   |   |   |   |--- class: 3
+|   |--- hosp_pm >  301.2
+|   |   |--- hosp_growth_7d <= -10.0
+|   |   |   |--- hosp_pm <= 432.1
+|   |   |   |   |--- reproduction_rate <= 0.9
+|   |   |   |   |   |--- class: 2
+|   |   |   |   |--- reproduction_rate >  0.9
+|   |   |   |   |   |--- class: 3
+|   |   |   |--- hosp_pm >  432.1
+|   |   |   |   |--- reproduction_rate <= 0.7
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- reproduction_rate >  0.7
+|   |   |   |   |   |--- class: 3
+|   |   |--- hosp_growth_7d >  -10.0
+|   |   |   |--- hosp_pm <= 365.9
+|   |   |   |   |--- reproduction_rate <= 1.0
+|   |   |   |   |   |--- class: 2
+|   |   |   |   |--- reproduction_rate >  1.0
+|   |   |   |   |   |--- class: 3
+|   |   |   |--- hosp_pm >  365.9
+|   |   |   |   |--- fully_vaccinated_pct <= 63.5
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- fully_vaccinated_pct >  63.5
+|   |   |   |   |   |--- class: 3
